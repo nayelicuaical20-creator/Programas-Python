@@ -1,0 +1,50 @@
+nombre = "Nayeli Cuaical"
+programa = "ingenieria de sistemas"
+codigo_fuente = "autoria propia"
+centro = "ZCSUR Pasto"
+grupo = "581"
+print("Nombre del estudiante: ", nombre)
+print("Programa del estudiante: ", programa)
+print("codigo de fuente: ", codigo_fuente)
+print("Centro: ", centro)
+print("Grupo: ", grupo)
+
+# Problema 3 - Inventario
+# Determinar qué artículos necesitan ser reabastecidos
+
+# R1, R2, R3, R4 - Capturar código, nombre, stock actual y stock mínimo
+# Matriz con 5 artículos: [Código, Nombre, Stock actual, Stock mínimo]
+inventario = [
+    ["A01", "Cuadernos", 5, 20],
+    ["A02", "Lapiceros", 30, 15],
+    ["A03", "Borradores", 2, 10],
+    ["A04", "Reglas", 12, 12],
+    ["A05", "Colores", 0, 8]
+]
+
+# R5 - Determinar si el artículo necesita reabastecimiento
+# R6 - Calcular la cantidad a pedir
+def cantidad_a_pedir(stock_actual, stock_minimo):
+    # R5: Comparar stock_actual < stock_minimo
+    if stock_actual < stock_minimo:
+        # R6: Si necesita, aplicar fórmula: mínimo - actual
+        return stock_minimo - stock_actual
+    else:
+        # R6: Si no necesita, cantidad = 0
+        return 0
+
+# Programa principal
+print("--- REPORTE DE REABASTECIMIENTO ---")
+
+for articulo in inventario:
+    # Se leen los datos de cada artículo
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    # evaluar y calcular
+    pedir = cantidad_a_pedir(stock_actual, stock_minimo)
+
+    # R7 - Mostrar qué artículos necesitan ser reabastecidos
+    print(f"{nombre}: Pedir {pedir} unidades")
